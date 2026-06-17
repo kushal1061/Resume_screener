@@ -1,0 +1,10 @@
+Software Engineer
+We are looking for a Senior Software Engineer with strong experience in React, Node.js, and MongoDB.
+Responsibilities:
+- Build scalable web applications
+- Work with AWS for deployment
+- Write clean, maintainable code
+Requirements:
+- 5+ years of experience in full-stack development
+- Proficiency in TypeScript and React
+- Experience with cloud platforms (AWS preferred)

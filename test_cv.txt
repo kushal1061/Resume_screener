@@ -1,0 +1,16 @@
+John Doe
+Email: john.doe@example.com
+Phone: 123-456-7890
+
+Experience:
+Senior Software Engineer at Tech Corp (2018 - Present)
+- Developed and maintained multiple React and Node.js applications
+- Deployed services to AWS using Docker and ECS
+- Mentored junior engineers and led code reviews
+
+Software Engineer at Web Solutions (2015 - 2018)
+- Built frontend components using React and Redux
+- Managed MongoDB databases and optimized queries
+
+Skills:
+React, Node.js, TypeScript, AWS, MongoDB, Docker

@@ -8,8 +8,7 @@ interface CVState {
   id: string;
   file: File;
   status: 'pending' | 'extracting' | 'scrubbing' | 'ranking' | 'done' | 'error';
-  score?: number;
-  reasoning?: string;
+  evaluationResult?: import('./services/apiService').CVScore;
   errorMessage?: string;
 }
 
@@ -100,8 +99,7 @@ function App() {
 
       updateStatus({
         status: 'done',
-        score: result.score,
-        reasoning: result.reasoning,
+        evaluationResult: result,
       });
     } catch (error: unknown) {
       const err = error instanceof Error ? error : new Error(String(error));
@@ -123,7 +121,7 @@ function App() {
             <span>{jdFile ? jdFile.name : 'Drag & drop or click to upload JD PDF'}</span>
             <input
               type="file"
-              accept="application/pdf"
+              accept="application/pdf,.txt"
               onChange={handleJdFileUpload}
             />
           </div>
@@ -177,12 +175,45 @@ function App() {
                         <span>Status: {cv.status}</span>
                       )}
                     </span>
-                    {cv.status === 'done' && cv.reasoning && (
-                      <span className="cv-reasoning">{cv.reasoning}</span>
+                    {cv.status === 'done' && cv.evaluationResult && (
+                      <div className="cv-reasoning" style={{ marginTop: '1rem', padding: '1rem', backgroundColor: '#f9fafb', borderRadius: '4px', fontSize: '0.9rem' }}>
+                        <p style={{ fontWeight: 'bold', marginBottom: '0.5rem' }}>Summary:</p>
+                        <p style={{ marginBottom: '1rem' }}>{cv.evaluationResult.key_summary}</p>
+                        
+                        <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
+                          <div style={{ flex: 1, minWidth: '200px' }}>
+                            <p style={{ fontWeight: 'bold', color: '#166534', marginBottom: '0.5rem' }}>Strengths</p>
+                            <ul style={{ paddingLeft: '1.2rem', margin: 0, color: '#14532d' }}>
+                              {cv.evaluationResult.highlights.strengths.map((s, i) => <li key={i}>{s}</li>)}
+                            </ul>
+                          </div>
+                          
+                          <div style={{ flex: 1, minWidth: '200px' }}>
+                            <p style={{ fontWeight: 'bold', color: '#991b1b', marginBottom: '0.5rem' }}>Gaps & Concerns</p>
+                            <ul style={{ paddingLeft: '1.2rem', margin: 0, color: '#7f1d1d' }}>
+                              {cv.evaluationResult.highlights.gaps_or_concerns.map((g, i) => <li key={i}>{g}</li>)}
+                            </ul>
+                          </div>
+                        </div>
+
+                        <div style={{ marginTop: '1rem' }}>
+                          <p style={{ fontWeight: 'bold', marginBottom: '0.5rem' }}>Dimensions</p>
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '0.5rem' }}>
+                            {cv.evaluationResult.dimensions.map((dim, i) => (
+                              <div key={i} style={{ border: '1px solid #e5e7eb', padding: '0.5rem', borderRadius: '4px', fontSize: '0.8rem' }}>
+                                <div style={{ fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={dim.label}>{dim.label}</div>
+                                <div>Score: {dim.score} / {dim.max_score} ({dim.weight})</div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
                     )}
                   </div>
-                  {cv.status === 'done' && cv.score !== undefined && (
-                    <div className="cv-score">{cv.score}/100</div>
+                  {cv.status === 'done' && cv.evaluationResult !== undefined && (
+                    <div className="cv-score" style={{ alignSelf: 'flex-start', padding: '0.5rem 1rem', backgroundColor: '#e0e7ff', color: '#3730a3', borderRadius: '4px', fontWeight: 'bold' }}>
+                      {cv.evaluationResult.weighted_signal} / {cv.evaluationResult.weighted_signal_max}
+                    </div>
                   )}
                 </div>
               ))}

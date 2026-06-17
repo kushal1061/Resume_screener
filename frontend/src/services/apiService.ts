@@ -1,16 +1,53 @@
 export interface Dimension {
   name: string;
-  weight: number;
+  label: string;
+  weight: 'critical' | 'high' | 'medium' | 'low';
   description: string;
+  what_good_looks_like: string;
+  what_poor_looks_like: string;
+  source_phrases: string[];
+  inference_note?: string;
+}
+
+export interface Meta {
+  role_title: string;
+  seniority_level: string;
+  domain: string;
+  generated_at: string;
+  dimension_count: number;
 }
 
 export interface RankingDimensionResponse {
+  meta: Meta;
   dimensions: Dimension[];
 }
 
-export interface CVScore {
+export interface EvaluatedDimension {
+  name: string;
+  label: string;
+  weight: string;
   score: number;
-  reasoning: string;
+  max_score: number;
+  evidence_found: string;
+  evidence_absent: string;
+  comment: string;
+}
+
+export interface Highlights {
+  strengths: string[];
+  gaps_or_concerns: string[];
+  probe_questions: string[];
+}
+
+export interface CVScore {
+  candidate_id: string;
+  evaluation_date: string;
+  role_title: string;
+  dimensions: EvaluatedDimension[];
+  weighted_signal: number;
+  weighted_signal_max: number;
+  highlights: Highlights;
+  key_summary: string;
 }
 
 export async function deriveDimensions(jdFile: File): Promise<RankingDimensionResponse> {
