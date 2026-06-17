@@ -121,7 +121,7 @@ const prompt = `You are a structured job analysis assistant. Your only task is t
 Job Description:
 ${jdText}`;
         const response = await ai.models.generateContent({
-            model: 'gemini-2.5-flash',
+            model: 'gemini-3.1-flash-lite',
             contents: prompt,
             config: {
                 responseMimeType: "application/json",
@@ -206,7 +206,7 @@ probe_questions: 2–4 specific interview questions targeting the gaps or ambigu
 key_summary: 3–5 sentences. A crisp, honest, non-technical summary of fit. Written like a senior recruiter's gut-check note.
 
 ## Ranking dimensions (from JD)
-make the total score out of 100
+
 ${JSON.stringify(dimensions, null, 2)}
 
 ## Anonymised CV
@@ -214,7 +214,7 @@ ${JSON.stringify(dimensions, null, 2)}
 ${redactedCv}`;
 
         const response = await ai.models.generateContent({
-            model: 'gemini-2.5-flash',
+            model: 'gemini-3.1-flash-lite',
             contents: prompt,
             config: {
                 responseMimeType: "application/json",

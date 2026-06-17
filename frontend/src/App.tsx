@@ -212,7 +212,9 @@ function App() {
                   </div>
                   {cv.status === 'done' && cv.evaluationResult !== undefined && (
                     <div className="cv-score" style={{ alignSelf: 'flex-start', padding: '0.5rem 1rem', backgroundColor: '#e0e7ff', color: '#3730a3', borderRadius: '4px', fontWeight: 'bold' }}>
-                      {cv.evaluationResult.weighted_signal} / {cv.evaluationResult.weighted_signal_max}
+                      {cv.evaluationResult.weighted_signal_max > 0 
+                        ? Math.round((cv.evaluationResult.weighted_signal / cv.evaluationResult.weighted_signal_max) * 100) 
+                        : 0} / 100
                     </div>
                   )}
                 </div>
